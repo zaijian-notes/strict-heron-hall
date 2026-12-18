@@ -1,0 +1,297 @@
+\section{The minimal matched system and its stationary constraints}
+\label{sec:stationary}
+Use the notation of Section~\ref{sec:overview}. If a Hall family has
+rank less than its number of rows, choosing a Hall matching gives a
+singular matched minor. Among all singular matched minors in the family,
+choose one of least order \(n\), with face set \(S\), matched edge set
+\(M=m(S)\), and matrix \(A\). Work over \(K=\Q(x_e:e\in N(S))\); passing
+to the field for the original family does not change these ranks. The
+matched deletions and tight-block argument from the overview give
+\begin{equation}\label{eq:intHall}
+ \rank A=n-1,\qquad
+ |\Gamma(T)|\ge |T|+1\quad(\varnothing\ne T\subsetneq S),
+ \qquad \Gamma(T)=N(T)\cap M ,
+\end{equation}
+and \(\lambda,y\) have full support. In particular every proper
+subset of rows and every proper subset of columns is independent:
+a dependence on such a subset extends by zero to a kernel vector
+that is not full support. Every row has at least two selected positions,
+and every selected edge has at least two incident rows, since a
+one-position row or column would contradict the corresponding
+full-support kernel equation. The case \(n=1\) is already excluded by
+the nonzero Heron coefficient at a matched position.
+
+\subsection{Unselected edges and a degree budget}
+Let \(U=|N(S)\setminus M|\), and let \(R\) be the number of rows with
+two selected positions. An unselected edge \(q\) occurs only in these
+rows. In such a row with selected edges \(a,b\), the \(x_q\)-coefficient
+of \(Ay\) with \(y\) fixed is \(y_a+y_b\), which is nonzero: if
+\(y_b=-y_a\), the original row equation gives
+\(2(x_b-x_a)y_a=0\). Now differentiate \(Ay=0\) with respect to \(x_q\)
+and multiply on the left by \(\lambda^T\). If \(q\) occurred in just one
+row, that one nonzero response would have a nonzero stress weight and
+could not sum to zero. Thus
+\begin{equation}\label{eq:twoU}
+ R\ge 2U .
+\end{equation}
+The responses of distinct unselected variables have disjoint supports,
+since no row has two unselected edges.
+
+For each selected edge \(e\), put \(d_e=|\{f\in S:e\in\binom f2\}|\) and
+let \(p_e,\nu_e\) be the maximum \(x_e\)-degree among coordinates of
+\(\lambda,y\), respectively. Choose both vectors primitive in
+\(\Q[x_e:e\in N(S)]\), by clearing denominators and dividing by the
+gcd of their entries. Since \(\rank A=n-1\), the adjugate is nonzero and
+has the form
+\[
+ \operatorname{adj}A=\gamma y\lambda^T.
+\]
+Here \(\gamma\) is a polynomial: a denominator in a reduced fraction
+for it would have to divide every product \(y_a\lambda_f\), which is
+impossible by primitivity of both vectors. Each cofactor has
+\(x_e\)-degree at most \(d_e\), as \(x_e\) occurs in only \(d_e\) rows
+and to degree at most one in each. Taking coordinates that maximize
+the two degrees gives
+\begin{equation}\label{eq:xdegree}
+ p_e+\nu_e\le d_e .
+\end{equation}
+
+The nonzero rows of \(\partial_e A\) are independent. For each row
+containing \(e\), choose a selected edge in that row other than \(e\).
+This edge occurs in no other row containing \(e\), since two distinct
+triangles cannot share two edges. At that column the derivative in
+the chosen row is \(1\), and in every other such row it is \(0\).
+Consequently \(p_e\ge1\): otherwise comparing the \(x_e\)-coefficient
+of \(\lambda^T A=0\) would force \(\lambda\) to vanish on all
+incident rows. Now suppose \(d_e=2\) and \(p_e=1\). Write
+\(\lambda=u+x_e v\) and \(A=A_0+x_e A_1\), with all coefficients
+independent of \(x_e\). The quadratic coefficient of \(\lambda^T A=0\)
+is \(v^T A_1=0\). The two nonzero rows of \(A_1=\partial_e A\) are
+independent by the preceding argument, so \(v_f=v_g=0\) for the two
+incident rows \(f,g\). In particular \(u_f=\lambda_f\) and
+\(u_g=\lambda_g\) are nonzero. If \(s_f,s_g\) denote the sums of the
+other two edge variables in the respective triangles, the equation
+in column \(e\) is
+\[
+  (-x_e+s_f)u_f+(-x_e+s_g)u_g=0 .
+\]
+It gives \(u_f+u_g=0\) and \(s_f u_f+s_g u_g=0\), hence
+\((s_f-s_g)u_f=0\). Distinct triangles sharing \(e\) cannot share another
+edge, so \(s_f-s_g\) is a nonzero polynomial, a contradiction.
+Thus \(d_e=2\) forces \(p_e=2\) and \(\nu_e=0\) by
+\eqref{eq:xdegree}.
+
+\subsection{The graph of stationary equations}
+Call a selected edge \(e\) \emph{stationary} if \(\nu_e=0\), and
+\emph{active} otherwise. Let \(s\) be the number of stationary edges,
+\(\Delta=\sum_{e\text{ stationary}}(d_e-2)\), and
+\(H=\sum_{e\text{ active}}(d_e-3)\); all summands are nonnegative.
+In a row containing a stationary edge \(e\), the coordinates of \(y\)
+are all independent of \(x_e\). If just one other edge \(a\) were
+selected, comparison of the linear and constant coefficients in
+\(x_e\) would give \(y_e=y_a\) and then
+\(2x_qy_a=0\), where \(q\) is the unselected edge. Hence both other
+edges \(a,b\) are selected. Comparison now gives
+\[
+ y_e=y_a+y_b,\qquad x_by_a+x_ay_b=0.
+\]
+Neither \(a\) nor \(b\) can be stationary: for example, if \(a\) were
+stationary then the same calculation would give
+\(y_a=y_e+y_b\), contrary to \(y_b\ne0\). Call such a row a
+\emph{stationary row}. It has just one stationary edge.
+In normalized coordinates \(z_a=y_a/x_a\) its equations are
+\begin{equation}\label{eq:stationary}
+ z_a=-z_b,\qquad y_e=(x_a-x_b)z_a .
+\end{equation}
+
+Make a graph on the active edges by joining \(a,b\) for every stationary
+row with active pair \(\{a,b\}\). It is simple (the pair determines the
+triangle) and bipartite (the nonzero \(z_a\)'s alternate in sign).
+Within each component choose fixed signs \(\epsilon_a\in\{\pm1\}\);
+then \(z_a=\epsilon_a u_X\) for a common component amplitude \(u_X\).
+Let \(i\) be its number of isolated vertices, and \(c\) its number of
+nontrivial components. Make another, bipartite multigraph, between
+the stationary edges and these \(c\) nontrivial components, with a link
+per stationary row. Along the link for \((e,a,b)\) the relation is
+\(y_e=\epsilon_a(x_a-x_b)u_X\).
+This second graph is a forest. Otherwise, multiplying the relations
+around a cycle (including two parallel links) and cancelling the
+nonzero amplitudes would equate, up to sign, two products of disjoint
+sets of linear factors \(x_a-x_b\). The factors on distinct links are
+nonassociate, because an unordered pair of actual edges determines at
+most one row. This contradicts unique factorization.
+
+Define \(W\subseteq K^M\) as the space of vectors satisfying the
+stationary-row equations at \(x\), with exactly the same relations
+\eqref{eq:stationary}. Along each tree of the second graph, all amplitudes
+and stationary coordinates are determined by a single parameter, and
+any value of that parameter extends by propagation since the link
+factors are nonzero. There are \(F_0=s+c\) vertices and \(2s+\Delta\)
+links in this forest. Thus, setting \(t=c-s-\Delta\), we have
+\(\dim W=i+t\). The map \(L\) is \(A\) restricted to \(W\) and then
+to the nonstationary rows (its other row coordinates are zero). It
+kills the nonzero vector \(y\), so
+\begin{equation}\label{eq:upper}
+ \rank L\le i+t-1,\qquad s=R+H+\Delta .
+\end{equation}
+The second identity counts selected incidences, which number
+\(3n-R=2s+\Delta+3(n-s)+H\). There are \(2s+\Delta\) stationary
+rows, all of them with three selected positions. Put
+\[
+ V_0=(n-s)-i-2c.
+\]
+This is the sum of \(|X|-2\) over nontrivial active components.
+We now assume \(s>0\) and prove that the upper bound in
+\eqref{eq:upper} is impossible.
+
+\section{Responses in a common image and the saturated-block quotient}
+\label{sec:common}
+The lower bound will use several kinds of local responses. To add any
+of them, we first check that they are directions in one common image.
+For a formal first-order change \(\dot x\) of the actual variables, take
+a trial motion \(\widehat y\) agreeing with \(y\) at the base point and
+satisfying the stationary-row equations to first order along the change.
+Differentiating both the stationary equations and the actual identity
+\(Ay=0\) gives
+\[
+ \rho=\dot A y+A\dot{\widehat y}=A(\dot{\widehat y}-\dot y),
+ \qquad \dot{\widehat y}-\dot y\in W.
+\]
+In particular \(\rho\), with its zero stationary coordinates omitted,
+lies in \(\operatorname{im}L\). All polynomial and rational
+differentiations are in \(K\); no independent copies of a shared edge
+are introduced.
+
+For an unselected edge \(q\), keep the trial vector fixed and vary
+\(x_q\). No stationary row involves \(q\). This realizes the disjoint,
+nonzero responses found in Section~\ref{sec:stationary}. Let \(\mathcal U\) be
+their span, of dimension \(U\).
+
+For an active edge \(e\), write \(\mathbf e_e\) for the unit vector in
+the selected column space and set
+\[
+ v_e=A\mathbf e_e,\qquad w_e=(\partial_e A)y ,
+ \qquad \partial_e=\frac{\partial}{\partial x_e}.
+\]
+We use these as vectors in the full row-coordinate space before
+restricting to the nonstationary rows. They are supported on incident
+rows and annihilated by \(\lambda^T\). This follows for \(v_e\) from
+the left kernel equation, and for \(w_e\) by differentiating the right
+kernel equation.
+
+\begin{lemma}\label{lem:tworesponses}
+For each active edge, \(v_e,w_e\) are independent over \(K\).
+They stay independent after deleting any one row.
+\end{lemma}
+\begin{proof}
+The incident row entries \(A_{fe}\) are monic up to sign in \(x_e\),
+of degree one with distinct constant terms. Distinct incident
+triangles share only \(e\), so the sums of their other two edge
+variables are different. In particular two such entries are coprime
+over the polynomial ring. Any irreducible common divisor of the off-\(e\) coordinates divides
+both \(A_{fe}y_e\) and \(A_{ge}y_e\), by the two incident row
+equations. Since the two entries are coprime, this divisor must divide
+\(y_e\), contradicting primitivity. Localize the coefficient ring to
+\(F_e=\Q(x_a:a\in N(S)\setminus\{e\})\). Localization preserves the
+absence of any common nonunit divisor, so the off-\(e\) coordinates
+have gcd one in the Euclidean ring \(F_e[x_e]\).
+
+If \(w_e=\kappa v_e\) for some \(\kappa\in K\), differentiation
+of \(Ay=0\) gives \(A(\partial_e y+\kappa\mathbf e_e)=0\).
+The kernel is one-dimensional, so that vector equals \(\tau y\) for
+some \(\tau\in K\). In particular \(\partial_e y_a=\tau y_a\) for
+all \(a\ne e\). Choose Bézout coefficients \(b_a\in F_e[x_e]\) with
+\(\sum_{a\ne e}b_a y_a=1\). Then
+\[
+   \tau=\sum_{a\ne e} b_a(\tau y_a)
+       =\sum_{a\ne e} b_a\,\partial_e y_a\in F_e[x_e].
+\]
+If a nonzero off-\(e\) coordinate has positive degree \(r\) in \(x_e\)
+and \(\tau\ne0\), its derivative has degree \(r-1\), whereas
+\(\tau y_a\) has degree at least \(r\). A nonzero constant coordinate
+would instead give \(0=\tau y_a\) directly. Hence \(\tau=0\), and
+all the off-\(e\) coordinates are independent of \(x_e\).
+An incident row equation now expresses
+\(A_{fe}y_e\) as a polynomial of degree at most one in \(x_e\);
+since \(A_{fe}\) has degree one, \(y_e\) is independent of \(x_e\)
+as well. This contradicts activity, proving independence.
+If a linear combination is zero except on a single row, its
+annihilation by the full-support stress forces it to be zero there
+also. This proves the deletion assertion.
+\end{proof}
+
+\subsection{Internal planes and saturated blocks}
+An isolated active vertex of the proportionality graph belongs to
+no stationary row. Its column \(v_e\) lies in the common image
+by using the direction \(\mathbf e_e\in W\); its response \(w_e\)
+lies there by varying \(x_e\) with fixed trial vector.
+If \(d_e=3\), the two vectors span the plane on its three incident
+rows defined by the stress equation, by Lemma~\ref{lem:tworesponses}.
+Join the three rows in each such neighborhood by a hyperedge. Let \(m_3\)
+be the number of degree-three isolated active edges, and \(j=i-m_3\) the
+number of higher-degree isolated vertices. Consider the nonempty
+connected blocks of this hypergraph, omitting rows in no hyperedge.
+
+For a block with \(v\) rows and \(m_0\) internal isolated edges, its
+planes together span the full \(\lambda\)-weighted zero-sum space
+on the block, of dimension \(v-1\). Indeed, after scaling each
+coordinate by its nonzero \(\lambda_f\), the planes contain the
+differences of unit vectors along any hyperedge, and connectivity
+makes those differences generate the zero-sum space. The \(m_0\)
+internal actual columns are independent by \eqref{eq:intHall} and
+the ensuing proper-column assertion: no stationary selected edge
+is internal, and \(s>0\). All their nonzero rows belong to the
+block. Thus \(m_0\le v-1\). Call the block \emph{saturated} when
+\(m_0=v-1\).
+
+Write \(a,b\) for its numbers of two- and three-selected rows,
+so \(v=a+b\). A saturated block has \(3v-a-3m_0=3-a\)
+selected incidences outside its internal columns. It is a proper
+row set, as it contains no stationary row and \(s>0\).
+By \eqref{eq:intHall}, those incidences involve at least two
+distinct selected edges. Hence \(a\le1\).
+
+Let \(Q\) be the direct sum of the block zero-sum spaces and put
+\(p=\dim(\mathcal U+Q)-\dim\mathcal U=\dim Q-\dim(\mathcal U\cap Q)\).
+Index the blocks by \(\ell\); write \(v_\ell,a_\ell,b_\ell,m_\ell\)
+for \(v,a,b,m_0\) on block \(\ell\). Because the unselected-edge
+responses have disjoint supports, a response with nonzero coefficient
+in a vector of \(\mathcal U\cap Q\) contributes its entire support.
+These rows must be covered two-selected rows. In a saturated block
+there is at most one such row, and the block stress equation forbids
+a nonzero vector supported only on it. Thus every response that can
+contribute is supported entirely on two-selected rows in
+nonsaturated blocks. Each of these responses uses at least two such
+rows, and no two responses use the same row. Consequently
+\[
+ \dim(\mathcal U\cap Q)\le
+ \tfrac12\sum_{\ell\text{ nonsaturated}}a_\ell,\qquad
+ 2p\ge\sum_{\ell}2(v_\ell-1)
+      -\sum_{\ell\text{ nonsaturated}}a_\ell .
+\]
+For a nonsaturated block, \(m_\ell\le v_\ell-2\), so its contribution
+\(2(v_\ell-1)-a_\ell=b_\ell+v_\ell-2\) is at least
+\(b_\ell+m_\ell\). For a saturated block, \(m_\ell=v_\ell-1\)
+and \(2(v_\ell-1)=b_\ell+m_\ell+a_\ell-1\). This is
+\(b_\ell+m_\ell\) if \(a_\ell=1\), and one less if \(a_\ell=0\).
+Now let \(B=\sum_\ell b_\ell\) count covered three-selected rows,
+let \(C\) count uncovered nonstationary three-selected rows, and
+let \(d\) count saturated blocks with \(a_\ell=0\). Since each
+degree-three isolated edge belongs to exactly one block,
+\(\sum_\ell m_\ell=m_3\). Summing the block contributions gives
+\begin{equation}\label{eq:compresscounts}
+ 2p\ge B+m_3-d,\qquad B+C=n-3R-2H-3\Delta .
+\end{equation}
+For the second identity subtract \(R\) and the \(2s+\Delta\)
+stationary rows from \(n\) and use \eqref{eq:upper}.
+
+Keep each of the \(C\) uncovered nonstationary three-selected rows.
+For each of the \(d\) saturated all-three-selected blocks keep only
+its weighted sum, using the restricted stress. Discard the other
+coordinates. The resulting projection onto \(C+d\) coordinates
+annihilates \(\mathcal U+Q\). Let \(P\) denote the rank of the common image
+after this projection. By rank-nullity on that image,
+\begin{equation}\label{eq:jointupper}
+ U+p+P\le \rank L\le i+t-1.
+\end{equation}
+

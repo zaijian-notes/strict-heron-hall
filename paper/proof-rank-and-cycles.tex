@@ -1,0 +1,299 @@
+\section{Counting rank on the retained rows}\label{sec:retained}
+
+\subsection{Boundary positions and local responses}
+For a compressed block \(\mathcal B\) with \(m_0+1\) rows, its \(m_0\)
+internal columns have rank \(m_0\). The signed maximal minors of
+this rectangular internal matrix give a polynomial row weight
+\(\mu\) spanning its left kernel over \(K\). The restricted stress
+\(\lambda|_{\mathcal B}\) is another nonzero element of this one-dimensional
+kernel, so every \(\mu_f\) is nonzero. We may use \(\mu\) instead
+of \(\lambda|_{\mathcal B}\) to define the compressed coordinate, since this
+only rescales one coordinate by a nonzero scalar.
+
+A \emph{position} of a retained coordinate is an original incidence
+\((f,e)\) of a selected actual edge in that row or block. For a
+compressed coordinate we retain only boundary positions, meaning
+those not on an internal column. For an ordinary coordinate there
+are three positions in its one original row; for a compressed one
+there are \(3(m_0+1)-3m_0=3\). A boundary edge cannot be an internal
+degree-three isolated edge of any block: its three-row neighborhood,
+if it met this block, would already belong to it. Ordinary retained
+rows are not covered by such neighborhoods either. Since none of
+the retained coordinates contains a stationary row, all their positions
+come from nontrivial active components or from higher-degree isolated
+vertices. Call these the \emph{retained components}.
+
+\begin{lemma}\label{lem:positions}
+A retained coordinate has position multiplicities \(1+1+1\) or \(2+1\)
+among the retained components.
+\end{lemma}
+\begin{proof}
+If all three positions were in the same component, its kernel
+coordinates would have the form \(y_e=\epsilon_e x_e u\), with a
+common \(u\ne0\) (this includes the isolated case). In an ordinary
+row, substituting and cancelling \(u\) makes the coefficient of
+\(x_e^2\) equal to \(-\epsilon_e\) for each edge in that triangle,
+an immediate contradiction.
+
+For a compressed coordinate, its boundary uses at least two actual
+edges by the internal Hall argument for a saturated block. Among
+three positions, some actual edge \(q\) therefore occurs just once,
+say in original row \(f\). It occurs in no other original row of this
+block, since it is not an internal column. Multiply the original
+equations in the block by \(\mu^T\), which annihilates its internal
+columns, and cancel \(u\). This would give the polynomial identity
+\begin{equation}\label{eq:blockpolynomial}
+ \sum_{(g,e)\text{ boundary}}\mu_g\epsilon_e x_e J_{g,e}=0 .
+\end{equation}
+The cofactor \(\mu_f\) deletes the only row containing \(q\), so
+it is independent of \(x_q\). All other cofactors have degree at
+most one in \(x_q\), and all their accompanying boundary factors
+are independent of \(x_q\). The other terms associated to \(f\)
+have degree at most one. Thus \(-\mu_f\epsilon_q\) is the unique
+coefficient of \(x_q^2\), a contradiction.
+\end{proof}
+
+For a nontrivial component \(X\), we use two motions. In the first,
+translate every \(x_e\) in \(X\) by the same infinitesimal amount
+and keep \(u_X\) fixed. In the second, multiply every \(x_e\) in \(X\)
+by \(1+\eta\) and replace \(u_X\) by \(u_X/(1+\eta)\).
+Keep the trial vector fixed elsewhere, including its stationary
+coordinates. These two motions preserve \eqref{eq:stationary}:
+every relevant difference is unchanged under translation, and its
+scaling is cancelled by that of the amplitude. Thus both responses
+land in the common image of Section~\ref{sec:common}. For a
+higher-degree isolated vertex we use \(v_e,w_e\) instead.
+
+Suppose \(X\) has just one position in a retained coordinate, at
+\((f,e)\). The two responses in that coordinate are obtained from
+\[
+ w_e+z_e v_e,\qquad x_e w_e ,
+\]
+by evaluation at \(f\), with an extra nonzero factor \(\mu_f\) in a
+compressed coordinate. For an isolated vertex the pair is simply
+\(v_e,w_e\) evaluated similarly. Here the row projection is taken
+at the base point, not differentiated. The two responses at a
+single position cannot both be zero, since \((v_e)_f=J_{f,e}\ne0\).
+Together with Lemma~\ref{lem:positions}, this shows that every
+retained coordinate belongs to at least one response support.
+Zero positions, in contrast, imply both responses are zero.
+
+We will also need independence on a collection of single-position
+coordinates. If \(e\) is a leaf of a tree component, it has exactly
+one stationary incident row, by the construction of the graph.
+When every other incident row of \(e\) survives in distinct
+single-position coordinates for that component, its two projected
+responses are independent: delete the stationary row in
+Lemma~\ref{lem:tworesponses}, rescale each of the surviving
+coordinates by its nonzero cofactor if necessary, and observe
+that \((w_e+z_e v_e,x_e w_e)\) is an invertible change of the
+two columns. For a higher-degree isolated vertex the same claim
+holds when all but at most one of its incident rows survive in
+distinct single-position coordinates, by the same deletion lemma.
+
+\subsection{The only local deficit}
+For a nontrivial component \(X\), let \(v_X,g_X\) count its vertices
+and edges in the proportionality graph, and let \(H_X\) be the sum
+of its active degree surpluses. There are at most
+\(3v_X+H_X-2g_X\) available positions: start from all incident
+selected positions and subtract the two positions for each
+stationary row joining vertices of \(X\). Discarding coordinates
+can only decrease this count. Let
+\[
+ b_X=v_X-2+H_X .
+\]
+A tree component has at most \(b_X+4\) positions, and a component
+containing a cycle has at most \(b_X+2\), since \(g_X\ge v_X\) in
+that case. For a higher-degree isolated vertex of face degree \(d_X\)
+put \(b_X=d_X-4\), so it has at most \(b_X+4\) positions.
+All budgets are nonnegative and
+\begin{equation}\label{eq:totalbudget}
+ \sum_X b_X=V_0+H-j .
+\end{equation}
+The omitted degree-three isolated vertices have zero surplus;
+each retained isolated vertex contributes its surplus minus one,
+which accounts for \(-j\).
+
+At a stage of processing components, let \(d'_X\) be the number of
+new support coordinates of \(X\), namely those outside the union of the
+supports of processed components. Let \(r_X\) be the rank of its
+two responses projected to these new coordinates.
+Subtracting only on new coordinates avoids adding overlapping local
+ranks: the previously accumulated space restricts to zero there,
+so adding \(X\) increases rank by at least \(r_X\).
+We seek the bound \(d'_X\le 2r_X+b_X\).
+It holds if \(r_X=0\) or \(2\), or if \(X\) contains a cycle in
+its proportionality graph. A component that violates it therefore
+has \(r_X=1\) and at least \(b_X+3\) new coordinates. There are
+at most \(b_X+4\) available positions.
+
+If each of its new coordinates had a single position, at most
+one available position could have been lost. In a tree there
+are two distinct leaves. At most one of them can lose a
+nonstationary incidence, so the other leaf gives the independence
+proved above. In the isolated case, deletion of at most one row
+gives the same independence. Both contradict \(r_X=1\). Thus a
+violating component uses all \(b_X+4\) available positions on
+exactly \(b_X+3\) new coordinates, with one double position and
+all other positions single. In particular its support is entirely
+new; every one of its positions lies on these coordinates.
+We call the unique double coordinate its \emph{witness row}.
+By Lemma~\ref{lem:positions} its remaining position comes from
+one other component \(Y\), whose response there is nonzero.
+Write \(X\to Y\). A witness row has no positions, and hence no
+responses, from a third component. Witness rows are distinct
+for distinct sources, since three positions cannot contain two
+double groups.
+
+\subsection{Cycles in the ordering and their cost}
+Process any component satisfying \(d'_X\le 2r_X+b_X\) when one
+is available. If none is available, every remaining component
+has a witness arrow, and its target is also unprocessed:
+otherwise its witness row would already be covered, contrary
+to its entire support being new. The finite directed graph on
+the remaining components thus contains a directed cycle of
+length \(k\ge2\).
+Process the cycle in order, putting a component of positive budget
+last if there is one. For each of the first \(k-1\) components its
+outgoing witness row is still new when that component is processed.
+No component outside the two endpoints can cover it.
+Each of these steps contributes at least one incremental rank.
+
+Let \(B_{\rm cyc}\) be the sum of the budgets around this cycle.
+The individual support sizes before processing the cycle sum to
+\(B_{\rm cyc}+3k\). At least \(k\) repetitions are lost from this
+sum: each of the \(k\) distinct witness rows is counted at its
+later endpoint as already covered. If the last component has
+any new row, the incremental ranks sum to at least \(k\);
+the newly covered size is then at most \(B_{\rm cyc}+2k\).
+If it has no new row, all of its \(b_{\rm last}+3\) rows are
+already covered, including its two distinct incoming and outgoing
+witnesses. At this last endpoint only those two rows were charged
+in the baseline \(k\) repetitions. Hence at least
+\(b_{\rm last}+1\) \emph{additional} repetitions are lost. For
+\(b_{\rm last}>0\) this pays the deficit even if the rank sum is only
+\(k-1\): the newly covered size is at most
+\(B_{\rm cyc}+2(k-1)\).
+Thus every cycle with positive total budget satisfies the desired
+inequality as a batch. A cycle with all budgets zero is the only
+remaining obstruction to this ordering argument; the same count
+would leave at most one unpaid unit.
+
+\section{Excluding the zero-budget cycles}\label{sec:zerocycles}
+A zero-budget node is either an isolated active edge of face degree
+four, or a two-vertex component \(K_2\) with both edges of face
+degree three. Each has four positions, a rank-one response on
+its three support coordinates, and a unique double witness.
+Its witness is a compressed coordinate. Indeed, an ordinary
+triangle cannot use the same actual edge twice, which excludes
+the isolated case. For a \(K_2\), its two distinct edges already
+lie together in a stationary triangle, and cannot occur together
+in another triangle. All witnesses of a zero-budget cycle
+therefore come from distinct compressed blocks.
+
+First suppose the cycle has only isolated nodes \(e_1,\dots,e_k\)
+in cyclic order. The boundary positions of the witness block
+\(\mathcal B_\ell\) are \(e_\ell,e_\ell,e_{\ell+1}\). Expand each \(\mathcal B_\ell\)
+into its original rows and let \(T\) be their union. If
+\(m_\ell\) is the number of internal columns in that block, then
+\(|T|=\sum_\ell(m_\ell+1)\), since the blocks are disjoint.
+All selected neighbors of \(T\) are among the \(\sum_\ell m_\ell\)
+internal columns and the \(k\) cycle edges. Consequently
+\(|\Gamma(T)|\le |T|\). This nonempty row set is proper because
+it contains no stationary row, whereas \(s>0\). It contradicts
+\eqref{eq:intHall}.
+
+Now suppose the cycle contains a \(K_2\) node with actual edges
+\(a,b\). Its outgoing double witness uses one position of each.
+In fact, if it used two of \(a\), the two nonstationary positions
+of \(b\) would be distinct single-position coordinates. They
+would give a two-dimensional response by
+Lemma~\ref{lem:tworesponses} after deleting the unique stationary
+row, contrary to the rank-one classification. The argument with
+\(a,b\) interchanged is identical.
+
+Write \(X_1,\dots,X_k\) for the nodes, indexed cyclically.
+A position on \(X_\ell\) has kernel value \(y_e=\epsilon_e x_e u_\ell\)
+with \(u_\ell\ne0\); for an isolated vertex take \(\epsilon_e=1\).
+For the witness block \(\mathcal B_\ell\) with position pattern
+\(2X_\ell+1X_{\ell+1}\), use its polynomial cofactor vector
+\(\mu^{(\ell)}\) from Section~\ref{sec:retained}. Multiplication of
+the original equations by this cofactor vector eliminates the
+internal columns and yields
+\[
+  F_\ell u_\ell+G_\ell u_{\ell+1}=0,
+\]
+where each coefficient is the sum of
+\(\mu^{(\ell)}_f\epsilon_e x_e J_{f,e}\) over the boundary positions
+in its respective component. The coefficient \(G_\ell\) is a single
+nonzero term, so \(F_\ell\) is also nonzero. Multiplying and cancelling
+the nonzero amplitudes gives an identity in the actual-edge
+polynomial ring:
+\begin{equation}\label{eq:cycleproduct}
+  \prod_{\ell=1}^kF_\ell=(-1)^k\prod_{\ell=1}^kG_\ell.
+\end{equation}
+
+At the chosen \(K_2\) node, relabel \(a,b\) so that the incoming
+witness uses only \(a\). The outgoing witness uses \(b\) exactly
+once. No other witness has \(b\) as a boundary position, since
+witness positions belong only to the endpoint components of
+their arrows, and the cycle is simple. Nor can \(b\) be an
+internal column of any witness block: internal columns are
+degree-three isolated vertices. Its stationary row is in no
+witness block. Hence \(x_b\) occurs in exactly one original row
+of all the witness blocks, in the outgoing block, say \(\mathcal B_\ell\).
+Denote that row by \(f_b\).
+
+In \(F_\ell\) the term at \((f_b,b)\) has quadratic coefficient
+\(-\mu^{(\ell)}_{f_b}\epsilon_b\ne0\). Its cofactor deletes the
+unique row containing \(x_b\), and so is independent of \(x_b\).
+A different boundary term in that same row has degree at most
+one in \(x_b\), since it carries a different edge variable and
+uses the same cofactor. At a different row, the matrix entry
+and the edge variable are independent of \(x_b\), while its
+cofactor has degree at most one in \(x_b\) because at most one
+row of its defining matrix contains the variable. Thus there
+is no other quadratic contribution to \(F_\ell\), and
+\(G_\ell\) has degree at most one. Every other factor in
+\eqref{eq:cycleproduct} is independent of \(x_b\). Since the factors
+are nonzero, the second derivative in \(x_b\) of the left side
+is nonzero and that of the right side is zero. This excludes the
+remaining zero-budget cycles in the same polynomial ring, without
+duplicating any edge variable.
+
+\section{Conclusion of the rank argument}
+Every stage of the ordering in Section~\ref{sec:retained} can
+now process either a single component or an entire cycle that
+pays its deficit. Every retained coordinate occurs in some
+support, by Lemma~\ref{lem:positions} and the single-position
+calculation. The sum of genuine incremental ranks is at most
+\(P\). Therefore \eqref{eq:totalbudget} yields
+\begin{equation}\label{eq:lower}
+ C+d\le 2P+V_0+H-j.
+\end{equation}
+Combining \eqref{eq:compresscounts}, \eqref{eq:jointupper}, and
+\eqref{eq:lower} gives
+\[
+ 2(i+t-1)\ \ge\ 2U+B+C+m_3-V_0-H+j
+ =2U+n-3R-3H-3\Delta+i-V_0 .
+\]
+Since \(m_3+j=i\), \(s=R+H+\Delta\),
+\(V_0=n-s-i-2c\), and \(t=c-s-\Delta\), the right-hand side
+is \(2U+2i+2t+2\Delta\). Thus \(0\ge2U+2\Delta+2\), which is
+impossible. This proves \(s=0\).
+
+The incidence identity in \eqref{eq:upper} now implies
+\(R=H=\Delta=0\). From \eqref{eq:twoU} we get \(U=0\).
+Thus all actual edges of the subfamily are selected, and each
+occurs in exactly three rows. The matrix \(A\) is the full Heron
+Jacobian on this subfamily and is singular. Starting with a
+rank-deficient Hall family, the minimum chosen at the beginning
+therefore proves Theorem~\ref{thm:main}(2).
+If the original family satisfies strict Hall, every nonempty
+subfamily, including this one, has more actual edges than rows,
+contrary to \(U=0\). This gives Theorem~\ref{thm:main}(1). In fact
+the argument rules out any singular matched minor in a strict
+Hall family: the existence of one would allow the same minimal
+choice. No limiting argument in a multiplicative Hall surplus is
+needed.
+
